@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pago BAC | Rosalila</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page subpage">
+    <a class="back" href="index.html">← Volver</a>
+
+    <section class="card">
+      <h1>Pago BAC</h1>
+      <p>
+        Usa estos datos para realizar tu depósito o transferencia. 
+        Luego puedes enviar el comprobante por WhatsApp.
+      </p>
+
+      <div class="account-box">
+        <div class="account-row">
+          <small>Banco</small>
+          <strong>BAC Credomatic</strong>
+        </div>
+
+        <div class="account-row">
+          <small>Nombre de cuenta</small>
+          <strong>Rosalila</strong>
+        </div>
+
+        <div class="account-row">
+          <small>Número de cuenta</small>
+          <strong id="account-number">000000000000</strong>
+        </div>
+
+        <div class="account-row">
+          <small>Tipo de cuenta</small>
+          <strong>Cuenta de ahorro</strong>
+        </div>
+      </div>
+
+      <button class="button copy-button" type="button" onclick="copyAccount()">Copiar número de cuenta</button>
+      <a class="button green" href="https://wa.me/50499999999?text=Hola%2C%20ya%20realic%C3%A9%20mi%20pago%20BAC." target="_blank" rel="noopener noreferrer">
+        Enviar comprobante por WhatsApp
+      </a>
+
+      <p id="copy-notice" class="notice" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      Powered by <strong>Tecno-lógica</strong>
+    </footer>
+  </main>
+
+  <script>
+    /*
+      JS = JavaScript.
+      Esta función copia el número de cuenta al portapapeles.
+      Impacto: evita que la persona copie mal el número al hacer el depósito.
+    */
+    function copyAccount() {
+      const account = document.getElementById("account-number").textContent.trim();
+      navigator.clipboard.writeText(account).then(() => {
+        document.getElementById("copy-notice").textContent = "Número de cuenta copiado.";
+      }).catch(() => {
+        document.getElementById("copy-notice").textContent = "No se pudo copiar. Selecciona el número manualmente.";
+      });
+    }
+  </script>
+</body>
+</html>
